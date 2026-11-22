@@ -52,6 +52,7 @@
       "lm-studio"
       "microsoft-office"
       "microsoft-teams"
+      "obs"
       "obsidian"
       "openscad@snapshot"
       "orcaslicer"
