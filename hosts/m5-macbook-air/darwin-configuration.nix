@@ -35,7 +35,6 @@
     };
     taps = [
       "tangency-labs/tap"
-      "VOICEVOX/voicevox"
     ];
 
     casks = [
@@ -65,10 +64,6 @@
       "tangency-labs/tap/solidcraft"
       "visual-studio-code"
       "zoom"
-      {
-        name = "voicevox";
-        args = { no_quarantine = true; };
-      }
     ];
   };
 
