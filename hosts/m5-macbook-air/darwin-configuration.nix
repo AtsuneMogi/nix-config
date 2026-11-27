@@ -33,6 +33,10 @@
       #cleanup = "zap";
       cleanup = "none";
     };
+    taps = [
+      "tangency-labs/tap"
+      "VOICEVOX/voicevox"
+    ];
 
     casks = [
       "adobe-acrobat-reader"
@@ -58,8 +62,13 @@
       "orcaslicer"
       "raspberry-pi-imager"
       "slack"
+      "tangency-labs/tap/solidcraft"
       "visual-studio-code"
       "zoom"
+      {
+        name = "voicevox";
+        args = { no_quarantine = true; };
+      }
     ];
   };
 
