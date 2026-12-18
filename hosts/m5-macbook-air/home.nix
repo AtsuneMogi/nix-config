@@ -25,7 +25,6 @@ in {
 
     # --- CLI tools ---
     fastfetch
-    gemini-cli
     htop
     openssh
     ranger
