@@ -41,6 +41,7 @@
     casks = [
       "adobe-acrobat-reader"
       "antigravity"
+      "antigravity-cli"
       "anythingllm"
       "bambu-studio"
       "brave-browser"
