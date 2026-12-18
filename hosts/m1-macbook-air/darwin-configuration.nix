@@ -9,6 +9,7 @@
     cargo
     curl
     git
+    gh
     luajit
     neovim
     nodejs_22
