@@ -28,7 +28,6 @@ nix-config/
 │       ├── darwin-configuration.nix
 │       └── home.nix
 └── modules/
-    ├── cmd-eikana.nix
     └── dotfiles.nix
 ```
 

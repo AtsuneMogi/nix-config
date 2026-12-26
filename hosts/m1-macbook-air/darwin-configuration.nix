@@ -27,11 +27,15 @@
     onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;
     onActivation.upgrade = true;
+    taps = [
+      "dominion525/tap"
+    ];
     casks = [
       "adobe-acrobat-reader"
       "antigravity"
       "bambu-studio"
       "copilot-cli"
+      "dominion525/tap/cmd-eikana"
       "discord"
       "firefox"
       "gimp"

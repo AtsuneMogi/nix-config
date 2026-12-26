@@ -1,7 +1,5 @@
 { pkgs, ... }:
-let
-  cmdEikanaPkg = import ../../modules/cmd-eikana.nix { inherit pkgs; };
-in {
+{
   imports = [
     ../../modules/dotfiles.nix
   ];
@@ -29,7 +27,6 @@ in {
     ranger
     starship
     wireshark-cli
-    cmdEikanaPkg
   ];
 
   programs.home-manager.enable = true;

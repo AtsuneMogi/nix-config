@@ -35,6 +35,7 @@
       cleanup = "none";
     };
     taps = [
+      "dominion525/tap"
       "tangency-labs/tap"
     ];
 
@@ -46,6 +47,7 @@
       "bambu-studio"
       "brave-browser"
       "copilot-cli"
+      "dominion525/tap/cmd-eikana"
       "discord"
       "docker-desktop"
       "firefox"
