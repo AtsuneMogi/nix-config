@@ -27,7 +27,6 @@ in {
     fastfetch
     htop
     openssh
-    ranger
     starship
     wireshark-cli
     cmdEikanaPkg
