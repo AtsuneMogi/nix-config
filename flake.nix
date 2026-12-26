@@ -8,6 +8,37 @@
   };
 
   outputs = { self, nixpkgs, darwin, home-manager, ... }:
+  let
+    platformioOverlay = final: prev: {
+      platformio =
+        let
+          # PlatformIO pins Marshmallow 3.26.1, which requires Flit Core 3.
+          dependencies = map
+            (dependency:
+              if dependency.pname == "marshmallow" then
+                dependency.overridePythonAttrs (_: {
+                  build-system = [ prev.python3Packages.flit-core_3 ];
+                })
+              else
+                dependency)
+            prev.platformio.propagatedBuildInputs;
+          pythonEnv = prev.platformio.passthru.python.withPackages (_: dependencies);
+          interpreterPatch = prev.replaceVars
+            "${prev.path}/pkgs/by-name/pl/platformio-core/interpreter.patch"
+            { interpreter = pythonEnv.interpreter; };
+        in
+        prev.platformio.overrideAttrs (old: {
+          propagatedBuildInputs = dependencies;
+          patches = map
+            (patch:
+              if prev.lib.hasSuffix "-interpreter.patch" (builtins.baseNameOf (toString patch)) then
+                interpreterPatch
+              else
+                patch)
+            old.patches;
+        });
+    };
+  in
   {
     # ============================================================
     # macOS (Darwin) Configurations
@@ -15,6 +46,7 @@
     darwinConfigurations.m1-macbook-air = darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
+        { nixpkgs.overlays = [ platformioOverlay ]; }
         ./hosts/m1-macbook-air/darwin-configuration.nix
 
         home-manager.darwinModules.home-manager {
@@ -32,6 +64,7 @@
     darwinConfigurations.m5-macbook-air = darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
+        { nixpkgs.overlays = [ platformioOverlay ]; }
         ./hosts/m5-macbook-air/darwin-configuration.nix
 
         home-manager.darwinModules.home-manager {
