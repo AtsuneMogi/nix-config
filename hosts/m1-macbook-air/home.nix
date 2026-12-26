@@ -1,7 +1,6 @@
 { pkgs, ... }:
 let
   cmdEikanaPkg = import ../../modules/cmd-eikana.nix { inherit pkgs; };
-  platformioPkg = import ../../modules/platformio.nix { inherit pkgs; };
 in {
   imports = [
     ../../modules/dotfiles.nix
@@ -12,7 +11,7 @@ in {
 
   home.packages = with pkgs; [
     # --- dev tools ---
-    platformioPkg
+    #platformio
     (texlive.combine {
     inherit (texlive)
       scheme-medium
