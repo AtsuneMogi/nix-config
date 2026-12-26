@@ -12,8 +12,6 @@ nix-config/
 ├── README.md
 ├── dotfiles/
 │   ├── .config/
-│   │   ├── cmux/
-│   │   │   └── cmux.json
 │   │   ├── nvim/
 │   │   │   └── init.vim
 │   │   └── starship.toml
