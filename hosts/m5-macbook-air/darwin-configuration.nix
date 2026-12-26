@@ -45,7 +45,6 @@
       "anythingllm"
       "bambu-studio"
       "brave-browser"
-      "cmux"
       "copilot-cli"
       "discord"
       "docker-desktop"
