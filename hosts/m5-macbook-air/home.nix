@@ -11,7 +11,7 @@ in {
 
   home.packages = with pkgs; [
     # --- dev tools ---
-    platformio
+    #platformio
     (texlive.combine {
     inherit (texlive)
       scheme-medium
