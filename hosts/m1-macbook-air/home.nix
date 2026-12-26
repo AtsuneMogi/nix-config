@@ -24,9 +24,9 @@
     gemini-cli
     htop
     openssh
-    ranger
     starship
     wireshark-cli
+    yazi
   ];
 
   programs.home-manager.enable = true;
